@@ -44,6 +44,11 @@ h2 { margin: 22px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08
 .reglage { display: flex; justify-content: space-between; align-items: center; background: var(--blanc); border-radius: 14px; padding: 0 14px; min-height: 56px; margin-top: 8px; font-size: 15px; }
 .reglage input { width: 22px; height: 22px; accent-color: var(--orange); }
 
+/* Choix de la pratique */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #E9E5DC; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.modes button { min-height: 40px; border: none; border-radius: 9px; background: transparent; font-size: 15px; font-weight: 600; color: var(--gris); }
+.modes button.on { background: var(--blanc); color: var(--encre); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+
 /* Semaine */
 .semaine { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: var(--blanc); border-radius: 16px; padding: 14px; }
 .jour { display: flex; flex-direction: column; align-items: center; gap: 6px; }

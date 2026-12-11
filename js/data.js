@@ -126,6 +126,39 @@ export const EXERCICES = [
   { id: 'S15', nom: 'Mollets au mur', type: 'etirement', vue: 'profil', zone: 'Mollets', duree: 30, cotes: true, agres: 'tous',
     consigne: 'Mains au mur, jambe arrière tendue, talon au sol.', tenue: true, mur: 214,
     poses: [{ d: 1400, by: 2, buste: 10 }, { d: 2500, by: 6, cP: 18, gP: 30, cL: -22, buste: 22 }, { d: 2500, by: 7, cP: 19, gP: 32, cL: -22, buste: 24 }] },
+
+  // ---------- Highline ----------
+  { id: 'H01', nom: 'Équilibre sur une jambe', type: 'echauffement', vue: 'profil', zone: 'Chevilles, équilibre', duree: 30, cotes: true, agres: 'highline', sangle: true,
+    consigne: 'Genou levé, bras hauts et souples, regard loin devant. Corrige avec les bras, pas avec le buste.',
+    poses: [{ d: 900, cP: 60, gP: 90, bP: 110, aP: 15, bL: 125, aL: 10 }, { d: 900, cP: 62, gP: 92, bP: 125, aP: 5, bL: 108, aL: 20, buste: -2 }] },
+  { id: 'H02', nom: 'Mini-squats sur une jambe', type: 'renfo', vue: 'profil', zone: 'Cuisses, chevilles', duree: 30, cotes: true, agres: 'highline',
+    consigne: "Descendre lentement sur une jambe, genou dans l'axe du pied, l'autre jambe tendue devant.",
+    poses: [{ d: 1000, cP: 40, gP: 10, bP: 90, bL: 90 }, { d: 1300, by: 23, cL: 40, gL: 80, cP: 70, gP: 10, buste: 18, bP: 95, bL: 95 }] },
+  { id: 'H03', nom: "Montées sur la pointe d'un pied", type: 'renfo', vue: 'profil', zone: 'Mollets, chevilles', duree: 30, cotes: true, agres: 'highline',
+    consigne: 'Sur un pied, monter haut sur la pointe puis redescendre lentement, sans laisser la cheville partir sur le côté.',
+    poses: [{ d: 700, gP: 80, bP: 20, bL: 20 }, { d: 700, by: -10, gP: 80, bP: 20, bL: 20 }] },
+  { id: 'H04', nom: 'Fentes avant', type: 'renfo', vue: 'profil', zone: 'Cuisses, fessiers, hanches', duree: 30, cotes: true, agres: 'highline',
+    consigne: 'Grand pas devant, descendre le genou arrière vers le sol, buste droit, puis remonter.',
+    poses: [{ d: 900, bP: 5, bL: 5 }, { d: 1200, by: 33, cP: 70, gP: 80, cL: -20, gL: 70, bP: 5, bL: 5 }] },
+  { id: 'H05', nom: 'Bras levés tenus', type: 'renfo', vue: 'face', zone: 'Épaules, endurance', duree: 40, agres: 'highline',
+    consigne: "Bras au-dessus des épaules comme sur la ligne, coudes souples, petits ajustements sans jamais les baisser.",
+    poses: [{ d: 800, bG: -125, aG: -15, bD: 135, aD: 10 }, { d: 800, bG: -138, aG: -8, bD: 122, aD: 18 }] },
+  { id: 'H06', nom: 'Mobilité de la nuque', type: 'echauffement', vue: 'face', zone: 'Nuque', duree: 20, agres: 'highline',
+    consigne: "Incliner doucement la tête d'un côté puis de l'autre, épaules basses.",
+    poses: [{ d: 1100, tete: 25, bG: -6, bD: 6 }, { d: 1100, tete: -25, bG: -6, bD: 6 }] },
+  { id: 'H07', nom: 'Ouvertures de hanche', type: 'echauffement', vue: 'face', zone: 'Hanches', duree: 30, cotes: true, agres: 'highline',
+    consigne: "Lever le genou sur le côté puis le reposer, bassin stable, bras écartés pour l'équilibre.",
+    poses: [{ d: 700, bG: -60, bD: 60 }, { d: 900, cG: -70, gG: 90, bG: -60, bD: 60 }] },
+
+  { id: 'HS1', nom: 'Fléchisseurs de hanche', type: 'etirement', vue: 'profil', zone: 'Avant de la hanche (psoas)', duree: 30, cotes: true, agres: 'highline',
+    consigne: "En fente, genou arrière posé, avancer doucement le bassin sans creuser le dos.", tenue: true,
+    poses: [{ d: 1500, bP: 5, bL: 5 }, { d: 2500, by: 38, bx: 6, cP: 75, gP: 85, cL: -30, gL: 62, bP: 5, bL: 5 }, { d: 2500, by: 39, bx: 8, cP: 77, gP: 87, cL: -32, gL: 62, bP: 5, bL: 5 }] },
+  { id: 'HS2', nom: 'Quadriceps debout', type: 'etirement', vue: 'profil', zone: 'Avant des cuisses', duree: 30, cotes: true, agres: 'highline',
+    consigne: 'Attraper la cheville derrière soi, genoux serrés, bassin légèrement en avant.', tenue: true,
+    poses: [{ d: 1500, bP: 5, bL: 5 }, { d: 2500, cP: -22, gP: 153, bP: -18, bL: 60, aL: 20 }, { d: 2500, cP: -24, gP: 155, bP: -20, bL: 60, aL: 20 }] },
+  { id: 'HS3', nom: 'Adducteurs en fente latérale', type: 'etirement', vue: 'face', zone: 'Intérieur des cuisses', duree: 30, cotes: true, agres: 'highline',
+    consigne: "Pieds bien écartés, plier un genou et garder l'autre jambe tendue, sans rebond.", tenue: true, ancre: { ecart: 50 },
+    poses: [{ d: 1500, by: 12, bG: -8, bD: 8 }, { d: 2500, bx: -34, by: 36, bG: -30, aG: 60, bD: 30, aD: -60 }, { d: 2500, bx: -36, by: 38, bG: -30, aG: 60, bD: 30, aD: -60 }] },
 ];
 
 export const SEANCES = [
@@ -143,6 +176,16 @@ export const SEANCES = [
     exos: ['S05', 'S06', 'S07', 'S12', 'S08', 'S09', 'S10', 'S11'] },
   { id: 'etir-general', nom: 'Étirements général', type: 'etirement', agres: 'tous', sous: 'Tout le corps, après la séance',
     exos: ['S01', 'S02', 'S05', 'S07', 'S08', 'S10', 'S11', 'S14', 'S15'] },
+  { id: 'hl-echauffement', mode: 'highline', nom: 'Échauffement highline', type: 'echauffement', agres: 'tous', sous: 'Chevilles, hanches, épaules, équilibre',
+    exos: ['E06', 'H06', 'E07', 'H05', 'E12', 'E14', 'H07', 'E18', 'E16', 'E15', 'H01'] },
+  { id: 'hl-renfo', mode: 'highline', nom: 'Renfo équilibre', type: 'echauffement', agres: 'tous', sous: 'Jambes, gainage, épaules (jours sans ligne)',
+    exos: ['H01', 'H02', 'H03', 'H04', 'E20', 'H05', 'E19'] },
+  { id: 'hl-express', mode: 'highline', nom: 'Échauffement express highline', type: 'echauffement', agres: 'tous', sous: 'Au pied de la ligne',
+    exos: ['E07', 'H05', 'E14', 'E18', 'H01'] },
+  { id: 'hl-etirements', mode: 'highline', nom: 'Étirements après la ligne', type: 'etirement', agres: 'tous', sous: 'Jambes, hanches, dos, épaules',
+    exos: ['S15', 'S14', 'HS1', 'HS2', 'HS3', 'S12', 'S05', 'S08', 'S11'] },
+  { id: 'hl-etir-jambes', mode: 'highline', nom: 'Étirements jambes & hanches', type: 'etirement', agres: 'tous', sous: 'Mollets, cuisses, hanches',
+    exos: ['S15', 'S14', 'HS1', 'HS2', 'HS3', 'S13'] },
 ];
 
 export const AGRES = [
@@ -150,6 +193,12 @@ export const AGRES = [
   { id: 'balles', nom: 'Balles & anneaux' },
   { id: 'poi', nom: 'Poi · staff · buugeng' },
 ];
+
+export const MODES = [
+  { id: 'jonglerie', nom: 'Jonglerie', avant: 'Avant de jongler', apres: 'Après la séance', aller: 'Aller jongler', principal: 'general', etir: 'etir-general' },
+  { id: 'highline', nom: 'Highline', avant: 'Avant la ligne', apres: 'Après la ligne', aller: 'Aller sur la ligne', principal: 'hl-echauffement', etir: 'hl-etirements' },
+];
+SEANCES.forEach((s) => { if (!s.mode) s.mode = 'jonglerie'; });
 
 export const exo = (id) => EXERCICES.find((e) => e.id === id);
 

@@ -2,7 +2,7 @@
 // « Réseau d'abord » : en ligne on prend la dernière version, hors ligne la copie en cache.
 // Ses caches commencent par « prepa-jongle- » : il ne touche pas à ceux de Juglog.
 
-const CACHE = 'prepa-jongle-v1';
+const CACHE = 'prepa-jongle-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/data.js', './js/figure.js', './js/store.js',

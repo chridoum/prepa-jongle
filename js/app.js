@@ -1,4 +1,4 @@
-import { SEANCES, AGRES, exo } from './data.js';
+import { SEANCES, AGRES, MODES, exo } from './data.js';
 import { figureSVG, poseAt, full } from './figure.js';
 import * as store from './store.js';
 
@@ -22,7 +22,9 @@ const ICONES = {
 const icone = (n, taille = 22, cls = '') => `<svg class="ic ${cls}" width="${taille}" height="${taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`;
 
 const seanceDe = (id) => SEANCES.find((s) => s.id === id);
-const court = (nom) => { const c = nom.replace(/^Échauffement |^Étirements /, ''); return c.charAt(0).toUpperCase() + c.slice(1); };
+const modeDe = (s) => MODES.find((x) => x.id === s.mode) || MODES[0];
+const modeCourant = () => MODES.find((x) => x.id === store.reglages().mode) || MODES[0];
+const court = (nom) => { const c = nom.replace(/^Échauffement (highline|express highline)$/, (x, y) => (y === 'highline' ? 'Complet' : 'Express')).replace(/^Échauffement |^Étirements /, ''); return c.charAt(0).toUpperCase() + c.slice(1); };
 const mmss = (s) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const vueNom = { face: 'Vue de face', profil: 'Vue de profil', mains: 'Gros plan main', priere: 'Gros plan mains' };
 
@@ -112,10 +114,13 @@ function dire(texte) {
 
 function vueAccueil() {
   const r = store.reglages();
-  const ag = r.agres;
-  const ech = SEANCES.filter((s) => s.type === 'echauffement' && (ag === 'tous' || s.agres === 'tous' || s.agres === ag));
-  const etir = SEANCES.filter((s) => s.type === 'etirement');
-  const principal = ag === 'tous' ? seanceDe('general') : seanceDe(ag);
+  const m = modeCourant();
+  const hl = m.id === 'highline';
+  const ag = hl ? 'tous' : r.agres;
+  const duMode = SEANCES.filter((s) => s.mode === m.id);
+  const ech = duMode.filter((s) => s.type === 'echauffement' && (ag === 'tous' || s.agres === 'tous' || s.agres === ag));
+  const etir = duMode.filter((s) => s.type === 'etirement');
+  const principal = hl || ag === 'tous' ? seanceDe(m.principal) : seanceDe(ag);
   const n = store.serie();
   const ligne = (s) => `
     <a class="ligne" href="#/seance/${s.id}">
@@ -128,18 +133,21 @@ function vueAccueil() {
         <div class="marque">PRÉPA JONGLE</div>
         <div class="serie">${n ? n + (n > 1 ? " jours d'affilée" : ' jour') : ''}</div>
       </div>
-      <h1>Prêt à lancer&nbsp;?</h1>
-      <div class="puces" role="group" aria-label="Agrès">
-        ${AGRES.map((a) => `<button class="puce ${a.id === ag ? 'on' : ''}" data-agres="${a.id}">${a.nom}</button>`).join('')}
+      <div class="modes" role="group" aria-label="Pratique">
+        ${MODES.map((x) => `<button class="${x.id === m.id ? 'on' : ''}" data-mode="${x.id}" aria-pressed="${x.id === m.id}">${x.nom}</button>`).join('')}
       </div>
+      <h1>${hl ? 'Prêt pour la ligne&nbsp;?' : 'Prêt à lancer&nbsp;?'}</h1>
+      ${hl ? '' : `<div class="puces" role="group" aria-label="Agrès">
+        ${AGRES.map((a) => `<button class="puce ${a.id === ag ? 'on' : ''}" data-agres="${a.id}">${a.nom}</button>`).join('')}
+      </div>`}
       <div class="cartes">
         <a class="carte sombre" href="#/seance/${principal.id}">
           ${icone('soleil', 26, 'orange')}
-          <b>Avant de jongler</b><small>Échauffement · ${dureeEstimee(principal)} min</small>
+          <b>${m.avant}</b><small>Échauffement · ${dureeEstimee(principal)} min</small>
         </a>
-        <a class="carte" href="#/seance/etir-general">
+        <a class="carte" href="#/seance/${m.etir}">
           ${icone('vague', 26, 'rouille')}
-          <b>Après la séance</b><small>Étirements · ${dureeEstimee(seanceDe('etir-general'))} min</small>
+          <b>${m.apres}</b><small>Étirements · ${dureeEstimee(seanceDe(m.etir))} min</small>
         </a>
       </div>
       <h2>ÉCHAUFFEMENTS</h2>
@@ -148,6 +156,7 @@ function vueAccueil() {
       <div class="liste">${etir.map(ligne).join('')}</div>
     </section>`;
   app.querySelectorAll('[data-agres]').forEach((b) => b.addEventListener('click', () => { store.setReglage('agres', b.dataset.agres); vueAccueil(); }));
+  app.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { store.setReglage('mode', b.dataset.mode); vueAccueil(); }));
 }
 
 function vueSeance(id) {
@@ -158,7 +167,7 @@ function vueSeance(id) {
     <section class="detail">
       <div class="bandeau">
         <a class="rond" href="#/" aria-label="Retour">${icone('retour')}</a>
-        <div class="sur ${s.type}">${s.type === 'echauffement' ? 'AVANT DE JONGLER' : 'APRÈS LA SÉANCE'}</div>
+        <div class="sur ${s.type}">${(s.type === 'echauffement' ? modeDe(s).avant : modeDe(s).apres).toUpperCase()}</div>
         <h1>${s.nom}</h1>
         <div class="meta"><span>${dureeEstimee(s)} min</span><span>${s.exos.length} exercices</span><span>Sans matériel</span></div>
         <div class="tags">${zones.map((z) => `<span>${z}</span>`).join('')}</div>
@@ -393,7 +402,7 @@ function vueFin(id, idx, duree) {
         </div>
         <div class="pied">
           ${s.type === 'echauffement'
-            ? '<a class="bouton echauffement" href="#/">Aller jongler</a><a class="bouton clair" href="#/seance/etir-general">Plus tard : les étirements</a>'
+            ? `<a class="bouton echauffement" href="#/">${modeDe(s).aller}</a><a class="bouton clair" href="#/seance/${modeDe(s).etir}">Plus tard : les étirements</a>`
             : '<a class="bouton etirement" href="#/">Terminer</a>'}
         </div>
       </section>`;
