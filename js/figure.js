@@ -26,6 +26,7 @@ const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const line = (d, color, w) => `<path d="${d}" stroke="${color}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 const disc = (p, r, color) => `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r}" fill="${color}"/>`;
 const SOL = 262;
+const SANGLE = '<path d="M-10 267L310 267" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/><path d="M-10 267L310 267" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="6 6"/>';
 
 // Deux segments dont le bout est fixé (pied au sol, main au mur) : on calcule le genou ou le coude.
 function ik(h, t, l1, l2, sgn) {
@@ -122,7 +123,7 @@ function face(q, ex) {
   const ex1 = [eyeC[0] - 6 * rc + rs * 9, eyeC[1]], ex2 = [eyeC[0] + 6 * rc + rs * 9, eyeC[1]];
   const tw = 40 * (0.72 + 0.28 * Math.abs(rc));
   return [
-    `<ellipse cx="150" cy="268" rx="96" ry="7" fill="${C.sol}"/>`,
+    ex.sangle ? SANGLE : `<ellipse cx="150" cy="268" rx="96" ry="7" fill="${C.sol}"/>`,
     line(M(hpL, knL, ftL), C.peau, 14), line(M(hpR, knR, ftR), C.peau, 14),
     line(M([ftL[0] - 10, ftL[1] + 3], [ftL[0] + 2, ftL[1] + 3]), C.chaussure, 10),
     line(M([ftR[0] - 2, ftR[1] + 3], [ftR[0] + 10, ftR[1] + 3]), C.chaussure, 10),
@@ -177,7 +178,7 @@ function profil(q, ex) {
   const murs = (ex.mur ? `<rect x="${ex.mur + 2}" y="20" width="10" height="250" rx="2" fill="${C.mur}"/>` : '') +
     (ex.murG ? `<rect x="${ex.murG - 12}" y="20" width="10" height="250" rx="2" fill="${C.mur}"/>` : '');
   return [
-    `<ellipse cx="150" cy="268" rx="110" ry="7" fill="${C.sol}"/>`, murs,
+    ex.sangle ? SANGLE : `<ellipse cx="150" cy="268" rx="110" ry="7" fill="${C.sol}"/>`, murs,
     line(M(hip, knF, anF), C.peauLoin, 14), line(pied(knF, anF, 1), C.chaussureLoin, 10),
     line(M(shF, elF, wrF), C.peauLoin, 11.5), line(M(shF, pt(shF, ang(shF, elF), 14 * Math.min(1, k + 0.3))), C.tshirtLoin, 17), disc(handF, 7, C.peauLoin),
     line(M(thF, tStart, thN), C.short, 22),

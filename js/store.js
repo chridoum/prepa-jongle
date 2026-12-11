@@ -1,7 +1,7 @@
 // Historique et réglages, gardés sur le téléphone (localStorage).
 
 const KEY = 'prepa-jongle';
-const DEFAUTS = { voix: true, bips: true, prepa: 5, repos: 10, agres: 'tous' };
+const DEFAUTS = { voix: true, bips: true, prepa: 5, repos: 10, agres: 'tous', mode: 'jonglerie' };
 
 function lire() {
   try {
